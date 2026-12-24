@@ -5,7 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F3EFE6">
-<meta name="description" content="Radar de comunidades: encuentra comunidades, lugares y grupos públicos cerca de ti.">
+<meta name="description" content="Escribe algo que te gusta y encuentra lugares y grupos cerca de ti donde conocer gente con tu misma afición. Gratis y sin cuenta.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Radar: encuentra a tu gente, cerca de ti">
+<meta property="og:description" content="Escribe algo que te gusta y encuentra lugares y grupos cerca de ti. Gratis y sin cuenta.">
+<meta property="og:url" content="https://esperopaz.github.io/radar-comunidades/">
+<meta property="og:image" content="https://esperopaz.github.io/radar-comunidades/portada.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>Radar de comunidades</title>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style>/* Leaflet 1.9.4 (BSD-2) */
@@ -713,9 +725,9 @@ a:hover{text-decoration-color:var(--green)}
 em{font-style:italic}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.app{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"head map" "panel map";grid-template-rows:auto 1fr;column-gap:72px;padding:0 56px;max-width:1500px;margin:0 auto}
+.app{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-areas:"head map" "panel map" "foot map";grid-template-rows:auto 1fr auto;column-gap:72px;padding:0 56px;max-width:1500px;margin:0 auto}
 header{grid-area:head;padding:30px 0 10px;display:flex;flex-direction:column;gap:28px}
-aside{grid-area:panel;padding:0 0 120px;min-width:0}
+aside{grid-area:panel;padding:0 0 60px;min-width:0}
 .mapframe{grid-area:map;position:sticky;top:28px;align-self:start;height:calc(100dvh - 56px);margin:28px 0;min-height:480px}
 .arch{border-radius:50% 50% 22px 22px / 34% 34% 22px 22px}
 .mapframe .outline{position:absolute;inset:-12px;border:1px solid var(--line);pointer-events:none}
@@ -847,7 +859,7 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;bac
 .flow button:hover{color:var(--green);font-style:italic}
 .flow button:not(:last-child)::after{content:"/";color:rgba(22,48,42,.22);margin:0 .35em;font-style:normal;display:inline-block}
 .citysearch{display:flex;gap:12px;margin-top:10px;align-items:flex-end}
-.citysearch input{flex:1;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 0 10px;font:28px var(--display);border-radius:0}
+.citysearch input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 0 10px;font:28px var(--display);border-radius:0}
 .citysearch input:focus{outline:none;border-bottom-color:var(--green)}
 .cityres{list-style:none;padding:0;margin:18px 0 0}
 .cityres li button{width:100%;text-align:left;min-height:var(--tap);border-bottom:1px solid var(--line);padding:12px 0;font:24px var(--display);transition:color .2s}
@@ -876,14 +888,31 @@ ul.priv li::before{content:"0" counter(p);font-size:12px;color:var(--muted);padd
 .leaflet-control-attribution{background:transparent!important;color:var(--muted);font-size:9px;margin:0 40px 4px 0!important}
 .leaflet-control-attribution a{color:var(--muted)}
 .leaflet-control-attribution svg{display:none!important}
-.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;z-index:6000;display:none;font-size:14px;max-width:calc(100vw - 32px);animation:rise .4s var(--ease)}
+.toast{width:max-content;position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;z-index:6000;display:none;font-size:14px;max-width:calc(100vw - 32px);animation:rise .4s var(--ease)}
 
+.item .acts{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:4px}
+.item .acts a,.item .acts button{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.item .acts [aria-pressed=true]{color:var(--green)}
+.item .nm.anon{font-style:italic;color:var(--muted)}
+#mAbout .dialog{max-width:760px}
+#mAbout .lead{font:400 27px/1.22 var(--display);max-width:none;margin:0 0 26px}
+#mAbout h3,.ice h3{margin:28px 0 8px;font:500 11.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+#mAbout p{max-width:60ch;margin:0 0 10px}
+.ice{border-top:1px solid var(--line);margin-top:8px}
+.ice blockquote{margin:0 0 14px;font:italic 400 24px/1.25 var(--display);max-width:32ch}
+footer{grid-area:foot;padding:0 0 60px;display:flex;gap:6px 22px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+footer .lnk{min-height:44px}
 @media (max-width:979px){
-  .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "panel";padding:0 22px}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "panel" "foot";padding:0 22px}
   header{padding-top:20px;gap:22px}
   .mapframe{position:relative;top:auto;height:62vh;min-height:360px;margin:30px 12px 8px}
   .arch{border-radius:50% 50% 18px 18px / 26% 26% 18px 18px}
   .hero{font-size:56px}
+  .mark sup{display:none}
+  .has-results .chips{display:none}
+  .has-results .mapframe{height:40vh;min-height:280px}
+  .comhead{padding-top:20px}
+  #mAbout .lead{font-size:24px}
   .search input{font-size:28px}
   .comhead h2{font-size:54px}
   .chips{font-size:20px}
@@ -901,8 +930,8 @@ ul.priv li::before{content:"0" counter(p);font-size:12px;color:var(--muted);padd
 <div class="app">
   <header>
     <div class="top">
-      <a class="mark" href="#" onclick="location.reload();return false">radar°<sup>comunidades</sup></a>
-      <nav><button id="btnCats">Índice</button><button id="btnInfo">Privacidad</button></nav>
+      <a class="mark" href="#" onclick="goHome();return false">radar°<sup>comunidades</sup></a>
+      <nav><button id="btnAbout">¿Qué es esto?</button><button id="btnCats">Índice</button><button id="btnSaved">Guardados</button></nav>
     </div>
     <h1 class="hero">Encuentra a <em>tu gente</em>, cerca de ti.</h1>
     <div class="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-owns="suggest" id="searchbox">
@@ -933,18 +962,43 @@ ul.priv li::before{content:"0" counter(p);font-size:12px;color:var(--muted);padd
       <div class="pick-banner" id="pickBanner">Toca el mapa para elegir tu ubicación</div></div>
   </div>
   <aside id="panel" aria-label="Resultados"></aside>
+  <footer><button class="lnk" id="footAbout">¿Qué es esto?</button><button class="lnk" id="btnInfo">Privacidad</button><span>Lugares de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span></footer>
 </div>
 
 <div class="modal" id="mCats" role="dialog" aria-modal="true" aria-labelledby="mCatsTitle"><div class="dialog" id="catsBody"></div></div>
 <div class="modal" id="mOnb" role="dialog" aria-modal="true" aria-labelledby="mOnbTitle"><div class="dialog">
   <h2 id="mOnbTitle">Hola. Encontremos a <em>tu gente</em>.</h2>
-  <p>Dinos qué te gusta y te mostramos lugares, personas y grupos cerca de ti.</p>
-  <p>Para eso necesitamos saber más o menos dónde estás. No guardamos tu ubicación. Para buscar, solo compartimos tu zona aproximada (alrededor de 1 km) con servicios de mapas.</p>
+  <p>Escribe algo que te guste y te mostramos lugares cerca de ti y dónde buscar grupos.</p>
+  <p>Para eso necesitamos saber más o menos dónde estás. No guardamos tu ubicación. Si hace falta, compartimos solo tu zona aproximada (alrededor de 1 km) con servicios de mapas.</p>
   <p class="fine">Apps como Discord, WhatsApp o Pokémon GO no muestran dónde está la gente, y nosotros tampoco la rastreamos. Ahí te ayudamos a encontrar grupos por nombre.</p>
   <div class="row" style="margin-top:30px">
     <button class="btn primary" id="onbGps">Usar mi ubicación →</button>
     <button class="btn ghost" id="onbManual">prefiero escribir mi ciudad</button>
+    <button class="btn ghost" id="onbAbout">¿qué es esto?</button>
   </div>
+</div></div>
+<div class="modal" id="mAbout" role="dialog" aria-modal="true" aria-labelledby="mAboutTitle"><div class="dialog">
+  <h2 id="mAboutTitle">¿Qué <em>es</em> esto?</h2>
+  <p class="lead">Un buscador para encontrar gente a la que le gusta lo mismo que a ti, cerca de donde estás.</p>
+  <h3>Un ejemplo</h3>
+  <p>Te acabas de mudar, te gusta leer y no conoces a nadie. Escribes «club de lectura» y el Radar te muestra librerías y bibliotecas cercanas, cómo llegar y dónde buscar grupos para preguntar cuándo se juntan.</p>
+  <h3>Cómo se usa</h3>
+  <ul class="priv">
+    <li><span>Escribe algo que te guste: anime, correr, café, dominó…</span></li>
+    <li><span>Dinos tu zona y qué tan lejos irías.</span></li>
+    <li><span>Guarda un lugar, abre la ruta o busca un grupo. Luego, ve.</span></li>
+  </ul>
+  <h3>Lo que no hace</h3>
+  <p>No muestra dónde está la gente ni te conecta con nadie en automático. No es una red social y no necesitas cuenta.</p>
+  <p>Los lugares vienen de un mapa libre que hace la comunidad. Puede faltar alguno o haber datos viejos, así que confirma antes de ir. Que un lugar aparezca no significa que ahí se reúna un grupo.</p>
+  <h3>En qué va</h3>
+  <p>Es una primera versión, gratis. La idea es que un día cada comunidad pueda decir aquí mismo: «nos juntamos los jueves, ven».</p>
+  <div id="installBox" hidden><h3>Tenla como app</h3><p id="installTxt"></p><button class="btn small" id="btnInstall" hidden>Instalar</button></div>
+  <div class="row" style="margin-top:30px"><button class="btn primary" id="aboutTry">Probar con lectura →</button><button class="btn ghost" data-close>cerrar</button></div>
+</div></div>
+<div class="modal" id="mSaved" role="dialog" aria-modal="true" aria-labelledby="mSavedTitle"><div class="dialog">
+  <h2 id="mSavedTitle">Lugares <em>guardados</em></h2><div id="savedBody"></div>
+  <div class="row" style="margin-top:24px"><button class="btn ghost" data-close>cerrar</button></div>
 </div></div>
 <div class="modal" id="mCity" role="dialog" aria-modal="true" aria-labelledby="mCityTitle"><div class="dialog">
   <h2 id="mCityTitle">¿Dónde <em>estás</em>?</h2>
@@ -955,10 +1009,10 @@ ul.priv li::before{content:"0" counter(p);font-size:12px;color:var(--muted);padd
 <div class="modal" id="mInfo" role="dialog" aria-modal="true" aria-labelledby="mInfoTitle"><div class="dialog">
   <h2 id="mInfoTitle">Tu <em>privacidad</em></h2>
   <ul class="priv">
-    <li><span>No hay cuentas y nosotros no guardamos tu ubicación. Para buscar, tu zona aproximada (alrededor de 1 km) se envía a OpenStreetMap, Photon e iNaturalist, y el nombre de tu ciudad a GitHub. El mapa que ves también se descarga de OpenStreetMap. Si no das permiso de ubicación, GeoJS la estima con tu conexión.</span></li>
+    <li><span>No hay cuentas y nosotros no guardamos tu ubicación. En CDMX, Guadalajara y Monterrey casi todos los lugares se buscan dentro de tu dispositivo. Para lo demás, tu zona aproximada (alrededor de 1 km) se envía a OpenStreetMap, Photon e iNaturalist, y el nombre de tu ciudad a GitHub. Si escribes tu ciudad, la buscamos en Open-Meteo. El mapa que ves también se descarga de OpenStreetMap. Si no das permiso de ubicación, GeoJS la estima con tu conexión.</span></li>
     <li><span>Los lugares vienen de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, un mapa libre hecho por la comunidad. También mostramos perfiles públicos de GitHub e iNaturalist.</span></li>
-    <li><span>No rastreamos a nadie. Discord, Facebook, WhatsApp y similares aparecen solo como búsquedas que se abren aparte.</span></li>
-    <li><span>En este dispositivo guardamos tus favoritos y tu última búsqueda, con la ubicación que usaste. Puedes borrarlos aquí abajo.</span></li>
+    <li><span>No rastreamos a nadie. Si compartes una búsqueda, el enlace lleva solo la afición y el nombre de la ciudad. Discord, Facebook, WhatsApp y similares aparecen solo como búsquedas que se abren aparte.</span></li>
+    <li><span>En este dispositivo guardamos tus aficiones y lugares favoritos, y tu última búsqueda con la ubicación que usaste. Puedes borrarlos aquí abajo.</span></li>
   </ul>
   <div class="row" style="margin-top:26px"><button class="btn primary" data-close>Entendido</button><button class="btn ghost" id="btnClear">borrar mis datos</button></div>
 </div></div>
@@ -981,7 +1035,7 @@ ul.priv li::before{content:"0" counter(p);font-size:12px;color:var(--muted);padd
 /* ================= Catálogo ================= */
 // Cada comunidad: "Nombre|alias1,alias2". Extras por nombre en EXTRA.
 const CATS = [
- ["videojuegos","Videojuegos","Video games","🎮","#7c8cff",["shop=video_games","shop=games","leisure=amusement_arcade","amenity=internet_cafe","leisure=adult_gaming_centre"],
+ ["videojuegos","Videojuegos","Video games","🎮","#7c8cff",["shop=video_games","shop=games","leisure=amusement_arcade","amenity=internet_cafe"],
   ["Pokémon GO|pogo,pokemon go,pokemongo,pokémon","Monopoly GO|monopoly","Minecraft","Roblox","Fortnite","Free Fire|freefire,ff","Call of Duty|cod,warzone","League of Legends|lol,league","Valorant","Counter-Strike|cs2,csgo,counter strike","Dota 2|dota","GTA|grand theft auto,gta online","FIFA / EA FC|fifa,ea fc,eafc","Clash Royale","Clash of Clans|coc","Brawl Stars","Genshin Impact|genshin","Mobile Legends|mlbb","Among Us","Steam","Xbox","PlayStation|ps5,ps4,play station","Nintendo Switch|nintendo,switch","Retro gaming|retro,consolas retro","Speedrun|speedrunning","Esports|e-sports,deportes electronicos"]],
  ["mesa-rol","Juegos de mesa y rol","Board & tabletop games","🎲","#b38cff",["shop=games","club=chess","sport=chess","leisure=escape_game"],
   ["Dungeons & Dragons|d&d,dnd,calabozos y dragones,rol","Pathfinder","Magic: The Gathering|magic,mtg","Pokémon TCG|pokemon tcg,cartas pokemon","Yu-Gi-Oh!|yugioh,yu gi oh","One Piece TCG|one piece cartas","Warhammer|wargames","Ajedrez|chess","Go|baduk,weiqi","Dominó|domino","Póker|poker","Escape rooms|escape room,cuarto de escape","Juegos de mesa|board games,boardgames"]],
@@ -1027,9 +1081,9 @@ const CATS = [
   ["Marketplace|compraventa,venta","Trueque|intercambio","Tianguis|mercado,bazar","Intercambio de cartas y figuras|intercambio cartas","Sneakers|tenis,zapatillas"]],
 ];
 const EXTRA = {
- "Pokémon GO":{pop:100,links:[["Campfire (Niantic)","https://campfire.nianticlabs.com/"]]},
+ "Pokémon GO":{pop:100,osm:["leisure=park"],links:[["Campfire (Niantic)","https://campfire.nianticlabs.com/"]]},
  "Minecraft":{pop:70},"Roblox":{pop:60},"Fortnite":{pop:60},"Free Fire":{pop:65},"Monopoly GO":{pop:55},
- "Magic: The Gathering":{pop:60},"Dungeons & Dragons":{pop:65},"Ajedrez":{pop:70,osm:["club=chess","sport=chess"]},
+ "Magic: The Gathering":{pop:60},"Dungeons & Dragons":{pop:65},"Ajedrez":{pop:70,osm:["club=chess","sport=chess"],near:["shop=games","amenity=library","amenity=community_centre"]},
  "Anime":{pop:80},"K-pop":{pop:60},"Cosplay":{pop:55},"Discord":{pop:75},
  "Fútbol":{pop:90,osm:["sport=soccer"]},"Básquet":{osm:["sport=basketball"]},"Voleibol":{osm:["sport=volleyball","sport=beachvolleyball"]},
  "Béisbol":{osm:["sport=baseball"]},"Pádel":{pop:55,osm:["sport=padel"]},"Tenis":{osm:["sport=tennis"]},"Frontón":{osm:["sport=pelota"]},
@@ -1038,10 +1092,10 @@ const EXTRA = {
  "Gym":{pop:60,osm:["leisure=fitness_centre"]},"Natación":{osm:["sport=swimming","leisure=swimming_pool"]},"Skate":{osm:["sport=skateboard"]},
  "Surf":{osm:["sport=surfing","shop=surf"]},"Escalada":{osm:["sport=climbing"]},"Yoga":{pop:55,osm:["sport=yoga"]},"Pilates":{osm:["sport=pilates"]},
  "Strava":{pop:60,links:[["Clubes en Strava","https://www.strava.com/clubs/search?text={q}"]]},
- "Clubes de running":{pop:65},"Ciclismo de ruta":{pop:55},
+ "Clubes de running":{pop:65,osm:["leisure=track","leisure=park"]},"Ciclismo de ruta":{pop:55},
  "iNaturalist":{pop:50,inat:{},links:[["iNaturalist (explorar)","https://www.inaturalist.org/observations?lat={lat}&lng={lng}&radius={r}"]]},
- "Observación de aves (eBird)":{inat:{iconic_taxa:"Aves"},links:[["eBird hotspots","https://ebird.org/hotspots"]]},
- "Senderismo":{pop:55},"Jardinería":{inat:{iconic_taxa:"Plantae"}},"Huertos urbanos":{osm:["landuse=allotments","leisure=garden"]},
+ "Observación de aves (eBird)":{osm:["leisure=nature_reserve","leisure=park","leisure=garden"],inat:{iconic_taxa:"Aves"},links:[["eBird hotspots","https://ebird.org/hotspots"]]},
+ "Senderismo":{pop:55,osm:["leisure=nature_reserve","leisure=park"]},"Jardinería":{inat:{iconic_taxa:"Plantae"}},"Huertos urbanos":{osm:["landuse=allotments","leisure=garden"]},
  "Astronomía":{osm:["amenity=observatory"]},"Pesca":{osm:["shop=fishing","leisure=fishing"],inat:{iconic_taxa:"Actinopterygii"}},
  "GitHub":{pop:50,gh:"",links:[["Buscar en GitHub","https://github.com/search?q=location%3A%22{city}%22&type=users"]]},
  "Python":{pop:55,gh:"python"},"JavaScript":{gh:"javascript"},"IA / ML":{gh:"jupyter-notebook"},"Ciberseguridad":{gh:""},"Linux":{gh:"shell"},
@@ -1061,7 +1115,7 @@ CATS.forEach(([slug,name,name_en,icon,color,osm,list],ci)=>{
   list.forEach((s,i)=>{
     const [nm,al]=s.split("|");const ex=EXTRA[nm]||{};
     const c={id:slug+":"+i,slug:slugify(nm),name:nm,aliases:al?al.split(","):[],category:slug,icon,color,
-      osm:ex.osm||osm,gh:ex.gh,inat:ex.inat,links:ex.links||[],pop:ex.pop||Math.max(1,30-i)};
+      osm:ex.osm||osm,near:ex.near||osm,gh:ex.gh,inat:ex.inat,links:ex.links||[],pop:ex.pop||Math.max(1,30-i)};
     CATALOG.push(c);CAT_BY[slug].communities.push(c);
   });
 });
@@ -1151,6 +1205,17 @@ function setPick(on){S.pickMode=on;$("#pickBanner").style.display=on?"block":"no
 /* ================= Ubicación ================= */
 // A los servicios externos solo va la zona redondeada (~1 km); la distancia real se calcula en el dispositivo.
 const PAD_KM=.8;const zone=x=>(Math.round(x*100)/100).toFixed(2);
+// Busca ciudades en dos servicios: si uno se cae, responde el otro.
+async function findCities(q){
+  const [name,...rest]=q.split(",").map(x=>x.trim());const hint=norm(rest.join(" "));let err,answered=false;
+  try{const j=await fetchJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=10&language=es&format=json`,{timeout:7000},60*24);answered=true;
+    let l=(j.results||[]).map(r=>({name:r.name,state:r.admin1||"",country:r.country||"",lat:r.latitude,lng:r.longitude}));
+    if(hint){const m=l.filter(r=>[r.country,r.state].some(x=>x&&hint.includes(norm(x))));if(m.length)l=m}
+    if(l.length)return l.slice(0,6)}catch(e){err=e}
+  try{const j=await fetchJSON(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&osm_tag=place`,{timeout:7000},60*24);
+    return (j.features||[]).map(f=>({name:f.properties.name,state:f.properties.state||"",country:f.properties.country||"",lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0]}))}
+  catch(e){if(answered)return [];throw err||e}
+}
 async function reverseCity(lat,lng){
   try{const j=await fetchJSON(`https://photon.komoot.io/reverse?lat=${zone(lat)}&lon=${zone(lng)}`,{},60*24);
     const p=j.features?.[0]?.properties||{};return {city:p.city||p.town||p.village||p.county||p.state||p.name||"",country:p.country||""}}
@@ -1158,14 +1223,14 @@ async function reverseCity(lat,lng){
 }
 async function setLocation(loc,{silent}={}){
   S.loc={...loc};drawMe();renderLoc();
-  if(!loc.city){const r=await reverseCity(loc.lat,loc.lng);S.loc.city=r.city;S.loc.country=r.country;renderLoc()}
+  if(!loc.city){const r=await reverseCity(loc.lat,loc.lng);S.loc.city=r.city;S.loc.country=r.country;S.loc.named=true;renderLoc()}
   if(S.community||S.freeText)runSearch();
 }
 function renderLoc(){
   const L_=S.loc,dot=$("#locDot"),t=$("#locText");
   if(!L_){dot.className="dot";t.textContent="Sin ubicación";return}
   dot.className="dot "+L_.source;
-  const where=L_.city?esc(L_.city):"buscando…";
+  const where=L_.city?esc(L_.city):L_.named?"Tu zona":"buscando…";
   const src=L_.source==="gps"?`precisa, ±${L_.acc<1000?Math.round(L_.acc)+" m":fmtKm(L_.acc/1000)}`:L_.source==="ip"?"aproximada":"elegida por ti";
   t.innerHTML=`${where} <span class="locsrc">— ${src}</span>`;updateCaption();
 }
@@ -1189,6 +1254,17 @@ async function detect(){
   catch{toast("No se pudo detectar tu ubicación. Elígela a mano.");renderLoc();openModal("#mCity")}
 }
 
+/* ================= Texto de lugares ================= */
+const KIND_ES={cafe:"café",video_games:"tienda de videojuegos",games:"tienda de juegos",amusement_arcade:"arcade",internet_cafe:"cibercafé",adult_gaming_centre:"casino",chess:"ajedrez",escape_game:"escape room",anime:"tienda de anime",comics:"tienda de cómics",collector:"coleccionismo",books:"librería",hackerspace:"hackerspace",coworking_space:"coworking",coworking:"coworking",electronics:"electrónica",musical_instrument:"instrumentos musicales",music_school:"escuela de música",music_venue:"foro de música",studio:"estudio",nightclub:"club nocturno",sports_centre:"centro deportivo",pitch:"cancha",fitness_centre:"gimnasio",sport:"club deportivo",soccer:"fútbol",basketball:"básquet",tennis:"tenis",padel:"pádel",swimming:"natación",swimming_pool:"alberca",boxing:"box",martial_arts:"artes marciales",climbing:"escalada",skateboard:"skate",bicycle:"tienda de bicis",bicycle_rental:"renta de bicis",track:"pista",nature_reserve:"reserva natural",garden:"jardín",camp_site:"campamento",observatory:"observatorio",arts_centre:"centro cultural",theatre:"teatro",cinema:"cine",art:"arte",craft:"manualidades",photo:"fotografía",tattoo:"tatuajes",library:"biblioteca",language_school:"escuela de idiomas",university:"universidad",college:"colegio",brewery:"cervecería",wine:"vinos",veterinary:"veterinaria",pet:"tienda de mascotas",dog_park:"parque para perros",animal_shelter:"refugio de animales",car_parts:"refacciones",motorcycle:"motos",karting:"karts",playground:"juegos infantiles",kindergarten:"jardín de niños",community_centre:"centro comunitario",social_facility:"asistencia social",recycling:"reciclaje",place_of_worship:"templo",clinic:"clínica",hospital:"hospital",social_centre:"centro social",hostel:"hostal",marketplace:"mercado",second_hand:"segunda mano",surfing:"surf",fishing:"pesca",allotments:"huerto",baseball:"béisbol",volleyball:"voleibol",beachvolleyball:"voleibol de playa",bar:"bar",pub:"bar",restaurant:"restaurante",fast_food:"comida rápida",park:"parque",school:"escuela",museum:"museo",gallery:"galería",attraction:"atracción",hotel:"hotel",supermarket:"supermercado",convenience:"tienda",clothes:"ropa",sports:"tienda de deportes",car_repair:"taller mecánico",dance:"danza",yes:"lugar"};
+const kindEs=v=>KIND_ES[v]||String(v||"lugar").replace(/_/g," ");
+function hoursEs(h){
+  if(!h||h.length>90)return "";if(h.trim()==="24/7")return "abierto 24 h";
+  const D={Mo:"lun",Tu:"mar",We:"mié",Th:"jue",Fr:"vie",Sa:"sáb",Su:"dom",PH:"festivos",off:"cerrado",closed:"cerrado"};
+  return h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off|closed)\b/g,m=>D[m]).replace(/\s*;\s*/g,"; ");
+}
+const telUrl=t=>{const n=String(t||"").split(";")[0].replace(/[^\d+]/g,"");return n.length>=7?"tel:"+n:null};
+const routeUrl=p=>`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+
 /* ================= Fuentes ================= */
 function parseTag(t){return t.split("&").map(kv=>{const [k,v]=kv.split("=");return v==="*"||v===undefined?`["${k}"]`:`["${k}"="${v}"]`}).join("")}
 const OVERPASS=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter"];
@@ -1203,7 +1279,7 @@ const VAL_KW={cafe:["cafe","coffee"],video_games:["game","games","gamer"],games:
  soccer:["futbol","cancha"],basketball:["basquet","cancha"],tennis:["tenis","tennis"],padel:["padel"],swimming:["alberca","natacion"],swimming_pool:["alberca"],
  boxing:["box","boxeo"],martial_arts:["karate","taekwondo","dojo"],climbing:["escalada","boulder"],yoga:["yoga"],pilates:["pilates"],crossfit:["crossfit","box"],
  skateboard:["skate","skatepark"],bicycle:["bici","bicicleta","bike","cycle"],bicycle_rental:["bici","bike"],track:["pista"],
- nature_reserve:["reserva","parque"],garden:["jardin","huerto"],camp_site:["camping","campamento"],observatory:["observatorio"],
+ nature_reserve:["reserva","parque"],park:["parque"],garden:["jardin","huerto"],camp_site:["camping","campamento"],observatory:["observatorio"],
  arts_centre:["arte","cultural","galeria"],theatre:["teatro"],cinema:["cine","cinepolis","cinemex"],art:["arte","galeria"],craft:["manualidades","craft"],
  photo:["foto","photo"],tattoo:["tattoo","tatuajes"],library:["biblioteca"],language_school:["idiomas","english","ingles"],university:["universidad"],
  college:["colegio","preparatoria"],brewery:["cerveceria","brewing","cerveza"],wine:["vinos","vinoteca","wine"],veterinary:["veterinaria","vet"],
@@ -1239,9 +1315,9 @@ async function photonPlaces(signal){
     const id=(p.osm_type||"")+(p.osm_id||"");if(seen.has(id))continue;seen.add(id);
     if(["place","highway","boundary","landuse","building"].includes(p.osm_key)&&!plan.some(x=>x.tag===""&&S.freeText))continue;
     const dist=hav(lat,lng,la,lo);if(dist>S.radius)continue;
-    const kind=p.osm_key==="shop"?`tienda · ${p.osm_value}`:(p.osm_value||"lugar");
+    const kind=kindEs(p.osm_value);
     const type={N:"node",W:"way",R:"relation"}[p.osm_type]||"node";
-    items.push({name:p.name||cap(kind.replace(/_/g," ")),kind:kind.replace(/_/g," "),addr:[p.street,p.housenumber,p.district||p.city].filter(Boolean).join(" "),
+    items.push({name:p.name||cap(kind)+" sin nombre",kind,addr:[p.street,p.housenumber,p.district||p.city].filter(Boolean).join(" "),
       lat:la,lng:lo,dist,url:p.osm_id?`https://www.openstreetmap.org/${type}/${p.osm_id}`:null,web:null,named:!!p.name});
   }
   return items.sort((a,b)=>a.dist-b.dist);
@@ -1260,18 +1336,53 @@ async function overpassPlaces(signal){
   const seen=new Set();
   return (j.elements||[]).map(el=>{
     const la=el.lat??el.center?.lat,lo=el.lon??el.center?.lon;if(la==null)return null;
-    const t=el.tags||{};const kind=t.shop?`tienda · ${t.shop}`:t.amenity||t.leisure||t.club||t.sport||t.office||t.craft||t.tourism||"lugar";
-    const name=t.name||t["name:es"]||cap(kind.replace(/_/g," "));
+    const t=el.tags||{};const base=kindEs(t.shop||t.amenity||t.leisure||t.club||t.sport||t.office||t.craft||t.tourism);const kind=t.leisure&&t.sport?`${base} · ${t.sport.split(";").map(kindEs).slice(0,2).join(", ")}`:base;
+    const name=t.name||t["name:es"]||cap(base)+" sin nombre";
     const k=name+"|"+la.toFixed(3)+lo.toFixed(3);if(seen.has(k))return null;seen.add(k);
     const addr=[t["addr:street"],t["addr:housenumber"],t["addr:suburb"]||t["addr:city"]].filter(Boolean).join(" ");
-    return {name,kind:kind.replace(/_/g," "),addr,lat:la,lng:lo,dist:hav(S.loc.lat,S.loc.lng,la,lo),
+    return {name,kind,hours:hoursEs(t.opening_hours),tel:telUrl(t.phone||t["contact:phone"]),addr,lat:la,lng:lo,dist:hav(S.loc.lat,S.loc.lng,la,lo),
       url:`https://www.openstreetmap.org/${el.type}/${el.id}`,web:safeUrl(t.website||t["contact:website"]||""),named:!!t.name};
   }).filter(x=>x&&x.dist<=S.radius).sort((a,b)=>a.dist-b.dist);
+}
+// Lugares propios (copia de OpenStreetMap, se renueva con actualizar-lugares.py): rápidos y sin mandar tu zona a nadie.
+const ZONES={cdmx:[19.05,-99.40,19.75,-98.85],gdl:[20.50,-103.55,20.85,-103.15],mty:[25.50,-100.60,25.90,-100.05]};
+const mergePlaces=(a,b)=>{a=a||[];const ids=new Set(a.map(x=>x.url));return [...a,...(b||[]).filter(x=>!ids.has(x.url)&&!a.some(y=>y.name===x.name&&Math.abs(y.lat-x.lat)<.0004&&Math.abs(y.lng-x.lng)<.0004))].sort((x,y)=>x.dist-y.dist)};
+async function localPlaces(signal,near){
+  const {lat,lng}=S.loc,R=Math.min(S.radius,PLACE_CAP_KM);
+  const z=Object.entries(ZONES).find(([,b])=>lat>=b[0]&&lat<=b[2]&&lng>=b[1]&&lng<=b[3]);if(!z)return null;
+  const [id,b]=z,dLat=R/111,dLng=R/(111*Math.cos(lat*Math.PI/180));
+  const inside=lat-dLat>=b[0]&&lat+dLat<=b[2]&&lng-dLng>=b[1]&&lng+dLng<=b[3];
+  const data=await fetchJSON(`lugares-${id}.json`,{signal,timeout:20000},60*24);
+  const want=((near?S.community?.near:S.community?.osm)||[]).map(t=>t.split("&").map(kv=>kv.split("=")));
+  const own=S.community?norm(S.community.name):"",byName=own.length>=5?" "+own+" ":null;
+  const words=S.freeText?norm(S.freeText).split(" ").filter(w=>w.length>2):[];if(!want.length&&!words.length)return null;
+  const items=[];
+  for(const [name,la,lo,tg,oid,addr,hours,tel,web] of data.lugares){
+    if(Math.abs(la-lat)>dLat||Math.abs(lo-lng)>dLng)continue;
+    const dist=hav(lat,lng,la,lo);if(dist>S.radius)continue;
+    const t={};for(const kv of tg.split("&")){const i=kv.indexOf("=");t[kv.slice(0,i)]=kv.slice(i+1)}
+    const has=(k,v)=>t[k]!==undefined&&(!v||v==="*"||t[k].split(";").includes(v));
+    const main=t.shop||t.amenity||t.leisure||t.club||t.office||t.craft||t.tourism||t.landuse||t.sport;
+    const base=kindEs(String(main||"").split(";")[0]),sports=t.sport&&main!==t.sport?t.sport.split(";").map(kindEs).slice(0,2).join(", "):"";
+    if(want.length){if(!want.some(c=>c.every(([k,v])=>has(k,v)))&&!(byName&&(" "+norm(name)+" ").includes(byName)))continue}
+    else{const hay=norm(name+" "+base+" "+sports);if(!words.every(w=>hay.includes(w)))continue}
+    const type={n:"node",w:"way",r:"relation"}[oid[0]];
+    items.push({name:name||cap(base)+(sports?" de "+sports:"")+" sin nombre",named:!!name,kind:base+(sports?" · "+sports:""),addr:addr||"",hours:hoursEs(hours),tel:telUrl(tel),web:safeUrl(web||""),lat:la,lng:lo,dist,url:`https://www.openstreetmap.org/${type}/${oid.slice(1)}`});
+  }
+  return {items:items.sort((a,b)=>a.dist-b.dist),complete:inside&&want.length>0,date:data.fecha};
 }
 async function srcOSM(signal){
   if(!(S.community&&S.community.osm.length)&&!S.freeText)return {skip:"Esta comunidad no tiene lugares físicos; mira la pestaña Grupos."};
   const capNote=S.radius>PLACE_CAP_KM?`Los lugares se buscan hasta ${PLACE_CAP_KM} km.`:"";
   let quick=null;
+  let own=null;try{own=await localPlaces(signal)}catch(e){if(signal?.aborted)throw e}
+  if(own){
+    const note=`Datos de OpenStreetMap del ${new Date(own.date+"T12:00").toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})}. ${capNote}`;
+    if(own.complete&&own.items.length)return {items:own.items,note};
+    if(own.complete){const alt=await localPlaces(signal,true);
+      return {items:alt?.items||[],note,near:!!alt?.items.length}}
+    if(own.items.length){quick=own.items;S.results.osm={items:quick,note:"Buscando más lugares…"};S.status.osm="partial";render()}
+  }
   // Respaldo rápido: muestra algo en ~1 s mientras llega la lista completa
   const ph=photonPlaces(signal).then(items=>{
     if(items&&items.length&&!signal?.aborted&&S.status.osm==="loading"){
@@ -1284,17 +1395,16 @@ async function srcOSM(signal){
     if(full){
       // Suma lo que solo encontró el respaldo
       const extra=(await Promise.race([ph,new Promise(r=>setTimeout(()=>r(null),1500))]))||[];
-      const near=(a,b)=>Math.abs(a.lat-b.lat)<.0004&&Math.abs(a.lng-b.lng)<.0004;
-      const merged=[...full,...extra.filter(x=>!full.some(y=>near(x,y)))].sort((a,b)=>a.dist-b.dist);
+      const merged=mergePlaces(mergePlaces(full,quick),extra);
       return {items:merged,note:capNote};
     }
   }catch(e){
     if(e?.name==="AbortError")throw e;
-    const items=quick||await ph;
+    const items=mergePlaces(quick,await ph);
     if(items&&items.length)return {items,note:"El servidor principal está ocupado; esta lista puede estar incompleta. "+capNote,partial:true};
     throw e;
   }
-  const items=quick||await ph||[];
+  const items=mergePlaces(quick,await ph);
   return {items,note:capNote};
 }
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -1334,7 +1444,7 @@ function buildLinks(){
    ["📸","Instagram #"+decodeURIComponent(tag),`https://www.instagram.com/explore/tags/${tag}/`],
    ["✖️","X / Twitter",`https://x.com/search?q=${qc}`],
    ["🗺️","Google Maps",`https://www.google.com/maps/search/${qc}`],
-   ["🎟️","Eventbrite",`https://www.eventbrite.com/d/online/${q}/`]];
+   ["🎟️","Eventbrite",g(`site:eventbrite.com ${name} ${city}`)]];
   const extra=(S.community?.links||[]).map(([t,u])=>["⭐",t,u.replace("{q}",q).replace("{city}",encodeURIComponent(city)).replace("{lat}",zone(S.loc?.lat)).replace("{lng}",zone(S.loc?.lng)).replace("{r}",S.radius)]);
   return [...extra,...L_].map(([i,t,u])=>({icon:i,title:t,url:safeUrl(u)})).filter(x=>x.url);
 }
@@ -1347,6 +1457,7 @@ function runSearch(){
   S.results={links:buildLinks()};S.fromCache=false;
   Object.keys(SOURCES).forEach(k=>runSource(k,signal));
   render();
+  if(S.jump&&innerWidth<980){qEl.blur();$(".mapframe").scrollIntoView({behavior:"smooth",block:"start"})}S.jump=false;
 }
 async function runSource(k,signal=S.abort?.signal){
   S.status[k]="loading";render();
@@ -1362,10 +1473,10 @@ function saveLast(){
 function selectCommunity(c){
   S.community=c;S.freeText=null;$("#q").value=c.name;closeSuggest();closeModal("#mCats");
   const recent=store.get("recent",[]).filter(x=>x!==c.id);recent.unshift(c.id);store.set("recent",recent.slice(0,8));
-  renderChips();runSearch();
+  S.jump=true;renderChips();runSearch();
 }
 function selectFree(text){
-  const t=text.trim().slice(0,80);if(!t)return;S.community=null;S.freeText=t;closeSuggest();closeModal("#mCats");runSearch();
+  const t=text.trim().slice(0,80);if(!t)return;S.community=null;S.freeText=t;closeSuggest();closeModal("#mCats");S.jump=true;runSearch();
 }
 
 /* ================= Render ================= */
@@ -1374,9 +1485,10 @@ function counts(){const r=S.results;
     plataformas:r.links?.length||0}}
 const pad=n=>String(n).padStart(2,"0");
 function render(){
-  const P=$("#panel");document.body.classList.toggle("has-results",!!(S.community||S.freeText));
+  const P=$("#panel"),on=!!(S.community||S.freeText);
+  if(document.body.classList.contains("has-results")!==on){document.body.classList.toggle("has-results",on);map.invalidateSize();if(S.loc)drawRing()}
   if(!S.community&&!S.freeText){
-    const steps=["Dinos qué te gusta.","Elige qué tan lejos quieres ir.","Descubre lugares, personas y grupos."];
+    const steps=["Escribe algo que te guste.","Elige qué tan lejos quieres ir.","Encuentra lugares y grupos, y ve."];
     P.innerHTML=`<div class="empty">${steps.map((t,i)=>`<div class="step" style="--i:${i}"><span>${pad(i+1)}</span>${t}</div>`).join("")}
       <button class="btn go" onclick="openCats()">Ver el índice completo →</button></div>`;
     cluster.clearLayers();return;
@@ -1384,13 +1496,15 @@ function render(){
   const c=S.community,cat=c?CAT_BY[c.category]:null,favs=store.get("favs",[]),isFav=c&&favs.includes(c.id),n=counts();
   const head=`<div class="comhead"><div class="eyebrow">${c?`<span class="sw" style="background:${esc(c.color)}"></span>${esc(cat.name)}`:"Búsqueda libre"}<span>—</span><span>${S.radius} km alrededor de ${esc(S.loc?.city||"ti")}</span>${S.fromCache?"<span>— guardado</span>":""}</div>
     <h2>${esc(c?c.name:S.freeText)}</h2>
-    ${c?`<div class="actions"><button class="lnk" id="favBtn" aria-pressed="${isFav}">${isFav?"♥ Guardada":"♡ Guardar"}</button></div>`:""}</div>`;
-  const tabs=[["lugares","Lugares",n.lugares],["personas","Personas",n.personas],["plataformas","Grupos",n.plataformas],["eventos","Eventos",null]];
+    <div class="actions">${c?`<button class="lnk" id="favBtn" aria-pressed="${isFav}">${isFav?"♥ En tus aficiones":"♡ Agregar a mis aficiones"}</button>`:""}<button class="lnk" id="shareBtn">Compartir</button></div></div>`;
+  const hasPeople=c&&(c.gh!==undefined||c.inat);if(S.tab==="personas"&&!hasPeople)S.tab="lugares";
+  const tabs=[["lugares","Lugares",n.lugares],["plataformas","Grupos",null],["eventos","Eventos",null],...(hasPeople?[["personas","Personas",n.personas]]:[])];
   const tabHtml=`<div class="tabs" role="tablist">${tabs.map(([k,l,x])=>`<button role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${l}${x!=null?`<sup>${x}</sup>`:""}</button>`).join("")}</div>`;
+  rowPlaces=[];
   P.innerHTML=head+tabHtml+`<div class="pane" role="tabpanel">${paneHtml()}</div>`;
   P.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
   P.querySelectorAll("[data-retry]").forEach(b=>b.onclick=()=>runSource(b.dataset.retry));
-  P.querySelectorAll("[data-fly]").forEach(b=>b.onclick=()=>{const [la,lo]=b.dataset.fly.split(",").map(Number);map.setView([la,lo],17);if(innerWidth<980)$(".mapframe").scrollIntoView({behavior:"smooth",block:"center"})});
+  bindPlaces(P);const sh=$("#shareBtn");if(sh)sh.onclick=shareSearch;const ic=$("#iceBtn");if(ic)ic.onclick=()=>copyText(iceText(),"Mensaje copiado");
   P.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast("Copiado: "+b.dataset.copy)));
   const fb=$("#favBtn");if(fb)fb.onclick=()=>{let f=store.get("favs",[]);f=f.includes(c.id)?f.filter(x=>x!==c.id):[c.id,...f];store.set("favs",f);renderChips();render()};
   drawMarkers();updateCaption();
@@ -1403,11 +1517,47 @@ function srcBox(title,key,inner){
   else body=inner();
   return `<section class="src" aria-busy="${st==="loading"}"><h3>${title}<span class="st">${stTxt}</span></h3><div class="body">${body}</div></section>`;
 }
-function placeRow(p,i){
-  const links=[p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">ficha</a>`:"",p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener noreferrer">sitio web</a>`:""].filter(Boolean).join(" · ");
-  return `<div class="item" style="--i:${Math.min(i,20)}"><span class="ix">${pad(i+1)}</span><button class="nm" data-fly="${p.lat},${p.lng}">${esc(p.name)}</button><span class="d">${fmtKm(p.dist)}</span>
-    <div class="s">${esc(cap(p.kind))}${p.addr?" · "+esc(p.addr):""}${links?" · "+links:""}</div></div>`;
+let rowPlaces=[];
+const placeKey=p=>p.lat.toFixed(5)+","+p.lng.toFixed(5);
+const isSaved=p=>store.get("places",[]).some(x=>placeKey(x)===placeKey(p));
+function toggleSaved(p){
+  let l=store.get("places",[]);const had=l.some(x=>placeKey(x)===placeKey(p));
+  l=had?l.filter(x=>placeKey(x)!==placeKey(p)):[{name:p.name,kind:p.kind,addr:p.addr,lat:p.lat,lng:p.lng,url:p.url,web:p.web,tel:p.tel,hours:p.hours},...l].slice(0,200);
+  store.set("places",l);renderSavedCount();return !had;
 }
+function renderSavedCount(){const n=store.get("places",[]).length;$("#btnSaved").textContent=n?`Guardados ${n}`:"Guardados"}
+function placeRow(p,i){
+  const ext=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  const idx=rowPlaces.push(p)-1,seen=/^observación/.test(p.kind),sv=isSaved(p);
+  const acts=seen?(p.url?ext(p.url,"ver ficha"):""):ext(routeUrl(p),"cómo llegar")+`<button data-save="${idx}" aria-pressed="${sv}">${sv?"♥ guardado":"♡ guardar"}</button>`
+    +(p.tel?`<a href="${esc(p.tel)}">llamar</a>`:"")+(p.web?ext(p.web,"sitio web"):"")+(p.url?ext(p.url,"ficha"):"");
+  return `<div class="item" style="--i:${Math.min(i,20)}"><span class="ix">${pad(i+1)}</span><button class="nm${p.named===false?" anon":""}" data-fly="${p.lat},${p.lng}">${esc(p.name)}</button><span class="d">${p.dist!=null?fmtKm(p.dist):""}</span>
+    <div class="s">${esc(cap(p.kind))}${p.addr?" · "+esc(p.addr):""}${p.hours?`<br>${esc(p.hours)}`:""}<div class="acts">${acts}</div></div></div>`;
+}
+function openSaved(){
+  const l=store.get("places",[]),B=$("#savedBody");
+  const items=l.map(p=>({...p,dist:S.loc?hav(S.loc.lat,S.loc.lng,p.lat,p.lng):null}));
+  B.innerHTML=items.length?items.map(placeRow).join(""):`<p>Todavía no guardas ninguno. Busca algo que te guste y toca «♡ guardar» en los lugares a los que quieras ir.</p>`;
+  bindPlaces(B,()=>openSaved());openModal("#mSaved");
+}
+function bindPlaces(root,after){
+  root.querySelectorAll("[data-fly]").forEach(b=>b.onclick=()=>{const [la,lo]=b.dataset.fly.split(",").map(Number);closeModal("#mSaved");map.setView([la,lo],17);if(innerWidth<980)$(".mapframe").scrollIntoView({behavior:"smooth",block:"center"})});
+  root.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{const on=toggleSaved(rowPlaces[+b.dataset.save]);toast(on?"Guardado":"Quitado de guardados");
+    if(after){after();if(S.community||S.freeText)render()}else{b.setAttribute("aria-pressed",on);b.textContent=on?"♥ guardado":"♡ guardar"}});
+}
+/* ================= Compartir ================= */
+async function share(title,text,url){
+  if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e.name==="AbortError")return}}
+  copyText(url,"Enlace copiado");
+}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch{toast("No se pudo copiar")}}
+function shareSearch(){
+  const what=S.community?.name||S.freeText,city=[S.loc?.city,S.loc?.state,S.loc?.country].filter(Boolean).join(", ");
+  const base=location.protocol==="https:"?location.origin+location.pathname:"https://esperopaz.github.io/radar-comunidades/";
+  const h=new URLSearchParams({busca:what});if(city)h.set("ciudad",city);
+  share(`${what} en el Radar`,`Mira lo que hay de ${what}${S.loc?.city?" en "+S.loc.city:""}:`,base+"#"+h);
+}
+const iceText=()=>`Hola, me interesa ${S.community?.name||S.freeText} y ${S.loc?.city?"estoy en "+S.loc.city:"busco grupo cerca"}. ¿Se juntan en algún lado? Me gustaría ir a conocerlos.`;
 function personRow(u,i,sub,copy){
   return `<div class="item" style="--i:${Math.min(i,20)}"><span class="ix">${pad(i+1)}</span><a class="nm" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">${esc(u.name)}</a>
     ${copy?`<button class="cp" data-copy="${esc(u.name)}" aria-label="Copiar usuario ${esc(u.name)}">copiar</button>`:(u.avatar?`<img src="${esc(u.avatar)}" alt="" loading="lazy">`:"<span></span>")}
@@ -1420,13 +1570,15 @@ function paneHtml(){
     let h=srcBox("Lugares cercanos","osm",()=>{const o=r.osm||{};
       if(o.skip)return `<div class="msg">${esc(typeof o.skip==="string"?o.skip:"Sin lugares para esta comunidad.")}</div>`;
       if(!o.items?.length)return `<div class="msg">No encontramos lugares a ${Math.min(S.radius,PLACE_CAP_KM)} km. Prueba con un radio mayor.</div>`;
-      return o.items.slice(0,150).map(placeRow).join("")+(o.note?`<div class="note">${esc(o.note)}</div>`:"")+(o.partial?`<button class="btn small" data-retry="osm">Buscar la lista completa</button>`:"")+(o.items.length>150?`<div class="note">Mostrando 150 de ${o.items.length}.</div>`:"");});
+      return (o.near?`<div class="msg">No encontramos lugares específicos de ${esc(S.community?.name)}. Estos son afines: ahí puedes preguntar, o prueba en Grupos.</div>`:"")+o.items.slice(0,150).map(placeRow).join("")+(o.note?`<div class="note">${esc(o.note)}</div>`:"")+(o.partial?`<button class="btn small" data-retry="osm">Buscar la lista completa</button>`:"")+(o.items.length>150?`<div class="note">Mostrando 150 de ${o.items.length}.</div>`:"");});
     if(S.community?.inat)h+=srcBox("Avistamientos recientes","inat",()=>{const p=r.inat?.points||[];
       return p.length?p.slice(0,60).map(placeRow).join(""):`<div class="msg">Sin observaciones en el radio.</div>`});
+    const what=S.community?.name||S.freeText;
+    h+=`<div class="note">Son lugares relacionados con ${esc(what)}. No siempre hay un grupo que se reúna ahí: confirma antes de ir.</div>${linkRows([{title:"Buscar más en Google Maps",url:"https://www.google.com/maps/search/"+encodeURIComponent((what+" "+(S.loc?.city||"")).trim())}])}`;
     return h;
   }
   if(S.tab==="personas"){
-    let h=`<section class="src"><h3>Gente de radar</h3><div class="msg">Muy pronto podrás aparecer aquí si tú quieres, y ver a otras personas de tu comunidad. Siempre en una zona aproximada, nunca tu ubicación exacta.</div></section>`;
+    let h="";
     const anyPeopleSrc=S.community&&(S.community.gh!==undefined||S.community.inat);
     if(S.community?.gh!==undefined)h+=srcBox("En GitHub","github",()=>{const g=r.github||{};
       if(g.skip)return `<div class="msg">${esc(typeof g.skip==="string"?g.skip:"")}</div>`;
@@ -1440,16 +1592,16 @@ function paneHtml(){
   }
   if(S.tab==="plataformas"){
     return `<section class="src"><h3>Dónde buscar grupos</h3>
-      <div class="note">Se abren en otra pestaña. Estas apps no muestran dónde está la gente; buscamos grupos por nombre y ciudad.</div>${linkRows(r.links||[])}</section>`;
+      <div class="note">Se abren en otra pestaña. Estas apps no muestran dónde está la gente; buscamos grupos por nombre y ciudad.</div>${linkRows(r.links||[])}</section><section class="ice"><h3>Para romper el hielo</h3><blockquote>«${esc(iceText())}»</blockquote><button class="btn small" id="iceBtn">Copiar mensaje</button></section>`;
   }
   const q=encodeURIComponent(((S.community?.name||S.freeText)+" "+(S.loc?.city||"")).trim());
-  return `<section class="src"><h3>Eventos</h3><div class="msg">Pronto verás aquí los eventos cerca de ti. Mientras, búscalos en:</div>
-    ${linkRows([{title:"Facebook Eventos",url:`https://www.facebook.com/search/events/?q=${q}`},{title:"Meetup",url:`https://www.meetup.com/find/?keywords=${q}`},{title:"Eventbrite",url:`https://www.eventbrite.com/d/online/${q}/`}])}</section>`;
+  return `<section class="src"><h3>Eventos</h3><div class="note">Busca reuniones y eventos cerca de ti. Se abren en otra pestaña.</div>
+    ${linkRows([{title:"Facebook Eventos",url:`https://www.facebook.com/search/events/?q=${q}`},{title:"Meetup",url:`https://www.meetup.com/find/?keywords=${q}`},{title:"Eventbrite",url:`https://www.google.com/search?q=${encodeURIComponent("site:eventbrite.com ")}${q}`}])}</section>`;
 }
 function drawMarkers(){
   cluster.clearLayers();const r=S.results,color=S.community?.color||"#00704A";
   const add=(p,col)=>{const m=L.marker([p.lat,p.lng],{icon:pinIcon(col),title:p.name});
-    m.bindPopup(`<strong>${esc(p.name)}</strong>${esc(cap(p.kind))} · ${fmtKm(p.dist)}${p.url?` · <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">ficha</a>`:""}`);cluster.addLayer(m)};
+    m.bindPopup(`<strong>${esc(p.name)}</strong>${esc(cap(p.kind))} · ${fmtKm(p.dist)}<br><a href="${esc(routeUrl(p))}" target="_blank" rel="noopener noreferrer">cómo llegar</a>`);cluster.addLayer(m)};
   (r.osm?.items||[]).slice(0,300).forEach(p=>add(p,color));
   (r.inat?.points||[]).forEach(p=>add(p,"#A8714A"));
 }
@@ -1517,21 +1669,25 @@ window.openCats=openCats;
 
 $("#cityForm").addEventListener("submit",async e=>{
   e.preventDefault();const q=$("#cityQ").value.trim();if(!q)return;const ul=$("#cityRes");ul.innerHTML='<li class="msg">Buscando…</li>';
-  try{const j=await fetchJSON(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&osm_tag=place`,{},60*24);
-    const fs=j.features||[];if(!fs.length){ul.innerHTML='<li class="msg">Sin resultados.</li>';return}
-    ul.innerHTML=fs.map((f,i)=>{const p=f.properties;return `<li><button data-i="${i}">${esc(p.name)}<small>${esc([p.state,p.country].filter(Boolean).join(", "))}</small></button></li>`}).join("");
-    ul.querySelectorAll("button").forEach(b=>b.onclick=()=>{const f=fs[+b.dataset.i];const [lng,lat]=f.geometry.coordinates;closeModal("#mCity");
-      setLocation({lat,lng,source:"manual",city:f.properties.name,country:f.properties.country||""})});
+  try{const fs=await findCities(q);if(!fs.length){ul.innerHTML='<li class="msg">Sin resultados.</li>';return}
+    ul.innerHTML=fs.map((f,i)=>`<li><button data-i="${i}">${esc(f.name)}<small>${esc([f.state,f.country].filter(Boolean).join(", "))}</small></button></li>`).join("");
+    ul.querySelectorAll("button").forEach(b=>b.onclick=()=>{const f=fs[+b.dataset.i];closeModal("#mCity");
+      setLocation({lat:f.lat,lng:f.lng,source:"manual",city:f.name,state:f.state,country:f.country})});
   }catch{ul.innerHTML='<li class="msg err">No se pudo buscar la ciudad. Revisa tu conexión o toca el mapa.</li>'}
 });
 
 /* ================= Controles ================= */
 $("#btnCats").onclick=()=>openCats();
 $("#btnInfo").onclick=()=>openModal("#mInfo");
+$("#btnAbout").onclick=$("#footAbout").onclick=$("#onbAbout").onclick=()=>{openModal("#mAbout");$("#mAbout .dialog").scrollTop=0};
+$("#btnSaved").onclick=openSaved;
+$("#aboutTry").onclick=()=>{closeModal("#mAbout");closeModal("#mOnb");selectCommunity(CATALOG.find(c=>c.name==="Clubes de lectura"))};
+function goHome(){if(S.abort)S.abort.abort();S.community=null;S.freeText=null;S.results={};S.status={};S.tab="lugares";qEl.value="";const l=store.get("last",null);if(l)store.set("last",{...l,community:null,freeText:null,results:{},status:{}});render();renderChips();scrollTo({top:0,behavior:"smooth"})}
+window.goHome=goHome;
 $("#btnRedetect").onclick=()=>detect();
 $("#btnPick").onclick=()=>{setPick(true);if(innerWidth<980)$(".mapframe").scrollIntoView({behavior:"smooth",block:"center"})};
 $("#btnCity").onclick=()=>openModal("#mCity");
-$("#btnClear").onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith("radar:")).forEach(k=>localStorage.removeItem(k));toast("Datos locales borrados");renderChips()};
+$("#btnClear").onclick=()=>{Object.keys(localStorage).filter(k=>k.startsWith("radar:")).forEach(k=>localStorage.removeItem(k));toast("Datos locales borrados");renderChips();renderSavedCount();if(S.community||S.freeText)render()};
 $("#onbGps").onclick=()=>{store.set("onboarded",true);closeModal("#mOnb");detect()};
 $("#onbManual").onclick=()=>{store.set("onboarded",true);closeModal("#mOnb");openModal("#mCity")};
 const rEl=$("#radius");rEl.value=S.radius;$("#radiusOut").textContent=S.radius+" km";
@@ -1540,13 +1696,38 @@ let rT;rEl.addEventListener("input",()=>{S.radius=+rEl.value;$("#radiusOut").tex
 
 /* ================= Inicio ================= */
 renderChips();
+renderSavedCount();
 const last=store.get("last",null);
-if(last&&last.loc){
+async function openShared(h){
+  const what=(h.get("busca")||"").trim().slice(0,80),city=(h.get("ciudad")||"").trim().slice(0,80);
+  history.replaceState(null,"",location.pathname+location.search);
+  const c=CATALOG.find(x=>norm(x.name)===norm(what));S.community=c||null;S.freeText=c?null:what;qEl.value=c?c.name:what;store.set("onboarded",true);
+  if(!city){if(last?.loc)return setLocation(last.loc);return detect()}
+  $("#locText").textContent="Buscando "+city+"…";
+  try{const f=(await findCities(city))[0];if(!f)throw new Error("sin ciudad");S.jump=true;
+    await setLocation({lat:f.lat,lng:f.lng,source:"manual",city:f.name,state:f.state,country:f.country})}
+  catch{toast("No encontramos esa ciudad. Escribe la tuya.");renderLoc();openModal("#mCity")}
+}
+const shared=new URLSearchParams(location.hash.slice(1));
+if(shared.get("busca"))openShared(shared);
+else if(last&&last.loc){
   S.loc=last.loc;S.community=CATALOG.find(c=>c.id===last.community)||null;S.freeText=last.freeText;S.results=last.results||{};S.status=last.status||{};S.fromCache=true;
   if(S.community)$("#q").value=S.community.name;else if(S.freeText)$("#q").value=S.freeText;
   drawMe();renderLoc();render();
-  if(navigator.onLine)detect();
+  // Si elegiste la ciudad a mano, se respeta; solo se vuelve a detectar cuando fue automática.
+  if(navigator.onLine&&S.loc.source!=="manual")detect();
 }else{render();if(!store.get("onboarded",false))openModal("#mOnb");else detect()}
+window.addEventListener("hashchange",()=>{const h=new URLSearchParams(location.hash.slice(1));if(h.get("busca"))openShared(h)});
+/* ================= Instalar como app ================= */
+let installEvt=null;
+(function(){
+  if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)return;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios){$("#installBox").hidden=false;$("#installTxt").textContent="En Safari, toca el botón Compartir y elige «Agregar a inicio»."}
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;$("#installBox").hidden=false;$("#installTxt").textContent="Se abre desde tu pantalla de inicio, sin tienda de apps.";$("#btnInstall").hidden=false});
+  $("#btnInstall").onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;$("#installBox").hidden=true};
+})();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.addEventListener("offline",()=>toast("Sin conexión: mostrando la última búsqueda guardada"));
 // Exponer para pruebas
 window.__radar={searchCatalog,norm,matchScore,CATALOG,CAT_BY,hav,S};
